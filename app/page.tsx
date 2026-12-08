@@ -207,22 +207,33 @@ export default async function Home() {
             portrait sits under the bio. On phones: bio, portrait, timeline. */}
         <div className="grid grid-cols-1 items-start gap-x-gutter gap-y-section md:grid-cols-2 lg:grid-cols-12">
           {/* Draft bio: Greg to rewrite in his own words. Key phrases at full ink, the rest a step softer. */}
-          <p className="type-deck text-muted-home md:col-start-2 md:row-start-1 lg:col-span-6 lg:col-start-7">
-            <span className="text-ink">Currently, a Fractional Creative Director &amp; Design Engineer</span> serving
-            mission-driven clients locally and worldwide from a suburban brick bungalow in{" "}
-            <span className="text-ink">Kingston, NY</span>. I work with{" "}
-            <span className="text-ink">founders, CEOs, and leaders of smaller organizations</span> who need top-level
-            leadership and creative execution, and with <span className="text-ink">larger creative technology teams</span>{" "}
-            looking for a senior IC to own part of the product or process. Before this, I grew up in the woods of New
-            Hampshire building forts{" "}
-            <img src="/images/film/sm/000622630031.jpg" alt="Neon sneakers on moss" className="inline-photo" />, learned
-            design at a local print shop, came up in New York making some of the first consumer internet brands, and led
-            creative at <span className="text-ink">Hudson Cannabis</span>{" "}
-            <img src="/images/film/sm/29510010.jpg" alt="Olive trees from above, long shadows on dirt" className="inline-photo" />,
-            from the farm to the shelf. Off the clock I shoot film, tend a garden{" "}
-            <img src="/images/film/sm/000622630002.jpg" alt="Hen and chicks in the weeds by a wall" className="inline-photo" />,
-            and play pickup soccer.
-          </p>
+          <div className="flex flex-col gap-block type-deck text-muted-home md:col-start-2 md:row-start-1 lg:col-span-6 lg:col-start-7">
+            <p>
+              <span className="text-ink">Currently, a Fractional Creative Director &amp; Design Engineer</span> serving
+              mission-driven clients locally and worldwide from a suburban brick bungalow in{" "}
+              <span className="text-ink">Kingston, NY</span>. I work with{" "}
+              <span className="text-ink">founders, CEOs, and leaders of smaller organizations</span> who need top-level
+              leadership and creative execution, and with{" "}
+              <span className="text-ink">larger creative technology teams</span> looking for a senior IC to own part of
+              the product or process.
+            </p>
+            <p>
+              I work in <span className="text-ink">weekly sprints</span>, and it starts with curiosity: asking,
+              listening, and observing a company&rsquo;s creators, crew, and community to find the shared world we can
+              build together, from the inside and the outside. From there I build{" "}
+              <span className="text-ink">a simple, strong core</span>, pulling from the arts, anthropology, nature{" "}
+              <img src="/images/film/sm/000622630031.jpg" alt="Neon sneakers on moss" className="inline-photo" />,
+              history, philosophy, mythology, and the current zeitgeist, so an audience can see it, feel it, and
+              believe in it. <span className="text-ink">So we are what we say we are.</span>
+            </p>
+            <p>
+              Off the clock I shoot film{" "}
+              <img src="/images/film/sm/29510010.jpg" alt="Olive trees from above, long shadows on dirt" className="inline-photo" />,
+              tend a garden{" "}
+              <img src="/images/film/sm/000622630002.jpg" alt="Hen and chicks in the weeds by a wall" className="inline-photo" />,
+              and play pickup soccer.
+            </p>
+          </div>
           {/* Needs the photographer's name as a credit before it goes live. */}
           <figure className="flex w-1/2 flex-col gap-item md:col-start-2 md:row-start-2 md:w-full lg:col-span-2 lg:col-start-5 lg:row-start-1">
             <img src="/images/portraits/greg-greenhouse.jpg" alt="Greg in an orange vest, standing among harvest bins in a greenhouse" className="w-full" />
