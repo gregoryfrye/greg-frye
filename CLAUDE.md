@@ -196,6 +196,12 @@ Declarative doesn't mean flat: a named tension or a stated bet is strategic
 content. The rule targets mood-language (shepherding, resonance, journey),
 not thesis statements.
 
+**Capitals (Dec 2026, trial).** Capitalize titles and names: Greg's titles as titles ("Fractional
+Creative Director & Design Engineer", "Creative Technologist"), company and client names, and words
+used as labels or navigation (the services list, jump-nav sections, card labels). Lowercase the same
+words when they describe the work in running text ("product ecosystems", "brand experiences",
+"leadership and creative execution").
+
 **Case studies (clients) have two content tiers, and the reader must feel
 the mode change between them.**
 
