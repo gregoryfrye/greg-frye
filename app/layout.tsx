@@ -11,7 +11,7 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
   const description =
-    "A world-building creative director with 20 years channeling resonance through brand experiences, product ecosystems, and marketing functions.";
+    "A world-building Creative Technologist with 20 years cultivating belief and resonance in company cultures, product ecosystems, brand experiences, and marketing functions.";
   // Placeholder share image until a designed one exists: the lead Hudson image.
   const shareImage = getClientLeadImageUrl("hudson-cannabis");
   return {

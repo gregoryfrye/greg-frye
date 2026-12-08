@@ -148,8 +148,8 @@ export default async function Home() {
       <section className="grid grid-cols-1 items-start gap-gutter sm:grid-cols-12">
         <div className="sm:col-span-6 md:col-span-8">
           <h1 className="type-headline-alt text-ink">
-            A world-building creative director with 20 years channeling resonance through brand experiences,
-            product ecosystems, and marketing functions.
+            A world-building Creative Technologist with 20 years cultivating belief and resonance in company
+            cultures, product ecosystems, brand experiences, and marketing functions.
           </h1>
           <div className="mt-block">
             <TextLink href="/#info">More Information</TextLink>
@@ -208,15 +208,18 @@ export default async function Home() {
         <div className="grid grid-cols-1 items-start gap-x-gutter gap-y-section md:grid-cols-2 lg:grid-cols-12">
           {/* Draft bio: Greg to rewrite in his own words. Key phrases at full ink, the rest a step softer. */}
           <p className="type-deck text-muted-home md:col-start-2 md:row-start-1 lg:col-span-6 lg:col-start-7">
-            <span className="text-ink">A creative director who builds worlds</span> for brands, products, and the
-            teams behind them. I grew up in the woods of New Hampshire building forts{" "}
+            <span className="text-ink">Currently, a Fractional Creative Director &amp; Design Engineer</span> serving
+            mission-driven clients locally and worldwide from a suburban brick bungalow in{" "}
+            <span className="text-ink">Kingston, NY</span>. I work with{" "}
+            <span className="text-ink">founders, CEOs, and leaders of smaller organizations</span> who need top-level
+            leadership and creative execution, and with <span className="text-ink">larger creative technology teams</span>{" "}
+            looking for a senior IC to own part of the product or process. Before this, I grew up in the woods of New
+            Hampshire building forts{" "}
             <img src="/images/film/sm/000622630031.jpg" alt="Neon sneakers on moss" className="inline-photo" />, learned
-            design at a local print shop, and came up in New York making{" "}
-            <span className="text-ink">some of the first consumer internet brands</span>. Most recently I led creative at{" "}
-            <span className="text-ink">Hudson Cannabis</span>{" "}
+            design at a local print shop, came up in New York making some of the first consumer internet brands, and led
+            creative at <span className="text-ink">Hudson Cannabis</span>{" "}
             <img src="/images/film/sm/29510010.jpg" alt="Olive trees from above, long shadows on dirt" className="inline-photo" />,
-            from the farm to the shelf. Now in <span className="text-ink">Kingston, NY</span>, I work fractionally with
-            founders and small teams, and shoot film, tend a garden{" "}
+            from the farm to the shelf. Off the clock I shoot film, tend a garden{" "}
             <img src="/images/film/sm/000622630002.jpg" alt="Hen and chicks in the weeds by a wall" className="inline-photo" />,
             and play pickup soccer.
           </p>
