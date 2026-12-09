@@ -3,7 +3,10 @@ import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { Footer } from "@/app/components/footer";
 import { ContactField } from "@/app/components/modules/contact-field";
+import { InfoPanel } from "@/app/components/info/sections";
 import { Nav } from "@/app/components/nav";
+import { Panels } from "@/app/components/panels";
+import { WorkIndex } from "@/app/components/work-index";
 import { getClientLeadImageUrl, validateContentGraph } from "@/lib/content";
 import { contactEmail, isPublicHost } from "@/lib/site";
 import "./globals.css";
@@ -49,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
         <Footer />
         <ContactField email={contactEmail} />
+        <Panels work={<WorkIndex />} info={<InfoPanel />} />
       </body>
     </html>
   );
