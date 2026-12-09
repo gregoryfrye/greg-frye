@@ -212,25 +212,57 @@ export default async function Home() {
             portrait sits under the bio. On phones: bio, portrait, timeline. */}
         <div className="grid grid-cols-1 items-start gap-x-gutter gap-y-section md:grid-cols-2 lg:grid-cols-12">
           {/* Draft bio: Greg to rewrite in his own words. Key phrases at full ink, the rest a step softer. */}
-          <div className="flex flex-col gap-block type-deck text-muted-home md:col-start-2 md:row-start-1 lg:col-span-6 lg:col-start-7">
-            <p>
-              Every engagement starts with <span className="text-ink">listening</span>. I spend time with a
-              company&rsquo;s creators, crew, and community to find the world they already share, then build{" "}
-              <span className="text-ink">a simple, strong core</span> from it, drawing on art, anthropology, nature,
-              history, philosophy, mythology, and the moment we&rsquo;re in. We work in weekly sprints, so the core is
-              tested against real decisions from the first week. The goal is integrity an audience can see, feel, and
-              believe: <span className="text-ink">a company that is what it says it is.</span>
-            </p>
-            <p>
-              I was raised by a single mother on Sesame Street, the Beatles, and hip hop, which may explain why I left
-              the woods of New Hampshire{" "}
-              <img src="/images/film/sm/000622630031.jpg" alt="Neon sneakers on moss" className="inline-photo" /> for
-              Brooklyn&rsquo;s brownstones. I&rsquo;ve made music and traveled the world{" "}
-              <img src="/images/film/sm/29510010.jpg" alt="Olive trees from above, long shadows on dirt" className="inline-photo" />.
-              Now I&rsquo;m putting down roots{" "}
-              <img src="/images/film/sm/000622630002.jpg" alt="Hen and chicks in the weeds by a wall" className="inline-photo" />:
-              growing weed, tending a garden, and playing pickup soccer.
-            </p>
+          {/* About, in three parts after dmcg.co's About page: how Greg works, the formats with starting
+              prices, and where he comes from. Labels in ink, text in the deck size. */}
+          <div className="flex flex-col gap-section md:col-start-2 md:row-start-1 lg:col-span-6 lg:col-start-7">
+            <section aria-labelledby="approach" className="flex flex-col gap-item">
+              <h3 id="approach" className="type-label text-ink">Approach</h3>
+              <p className="type-deck text-muted-home">
+                Every engagement starts with <span className="text-ink">listening</span>: to a company&rsquo;s
+                creators, crew, and community, to find the world they already share. From that I build{" "}
+                <span className="text-ink">a simple, strong core</span>, drawing on art, anthropology, nature,
+                history, philosophy, mythology, and the moment we&rsquo;re in, then test it against real decisions in
+                weekly sprints. The goal is{" "}
+                <span className="text-ink">a company that is what it says it is.</span>
+              </p>
+            </section>
+
+            <section aria-labelledby="working-together" className="flex flex-col gap-item">
+              <h3 id="working-together" className="type-label text-ink">Working Together</h3>
+              <ul className="flex flex-col border-t border-border">
+                {[
+                  { name: "Brand", line: "Identity and narrative systems with a simple, strong core.", price: "$15–20k" },
+                  { name: "Web", line: "Websites, designed and built end to end.", price: "$20–25k" },
+                  { name: "Product", line: "Product design and prototyping, through to working software.", price: "$25–30k" },
+                ].map((format) => (
+                  <li key={format.name} className="flex flex-col gap-item border-b border-border py-item">
+                    <div className="flex items-baseline justify-between gap-gutter type-deck text-ink">
+                      <span>{format.name}</span>
+                      <span className="whitespace-nowrap">from {format.price}</span>
+                    </div>
+                    <p className="type-body text-muted-home">{format.line}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="type-body text-muted-home">
+                Each project is a flat fee, with scope, deliverables, and timeline set up front, and worked in weekly
+                sprints. Fractional leadership and embedded roles are scoped by the month.
+              </p>
+            </section>
+
+            <section aria-labelledby="about" className="flex flex-col gap-item">
+              <h3 id="about" className="type-label text-ink">About</h3>
+              <p className="type-deck text-muted-home">
+                I was raised by a single mother on Sesame Street, the Beatles, and hip hop, which may explain why I
+                left the woods of New Hampshire{" "}
+                <img src="/images/film/sm/000622630031.jpg" alt="Neon sneakers on moss" className="inline-photo" /> for
+                Brooklyn&rsquo;s brownstones. I&rsquo;ve made music and traveled the world{" "}
+                <img src="/images/film/sm/29510010.jpg" alt="Olive trees from above, long shadows on dirt" className="inline-photo" />.
+                Now I&rsquo;m putting down roots{" "}
+                <img src="/images/film/sm/000622630002.jpg" alt="Hen and chicks in the weeds by a wall" className="inline-photo" />:
+                growing weed, tending a garden, and playing pickup soccer.
+              </p>
+            </section>
           </div>
           {/* Needs the photographer's name as a credit before it goes live. */}
           <figure className="flex w-1/2 flex-col gap-item md:col-start-2 md:row-start-2 md:w-full lg:col-span-2 lg:col-start-5 lg:row-start-1">
