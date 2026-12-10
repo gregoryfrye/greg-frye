@@ -1,8 +1,17 @@
 import { Arrow } from "@/app/components/ui/arrow";
+import { CollectionCard } from "@/app/components/ui/collection-card";
 import { Years } from "@/app/components/ui/years";
 import { INLINE_LINK } from "@/app/components/ui/inline-link";
 import { caseStudiesLive } from "@/lib/site";
-import { COLLECTION_LABEL, getAllClients, getArtifactsByProject, getProjectsByClient, getRolesByClient } from "@/lib/content";
+import {
+  COLLECTION_LABEL,
+  getAllClients,
+  getArtifactCardImage,
+  getArtifactsByProject,
+  getProjectCardImage,
+  getProjectsByClient,
+  getRolesByClient,
+} from "@/lib/content";
 
 /** Newest first: by end year ("Present" leads), then start year; undated work last. */
 const span = (years?: string) => {
@@ -17,7 +26,60 @@ const clientLink = (client: { slug: string; url?: string }): Link =>
   caseStudiesLive ? { href: `/work/${client.slug}`, external: false } : { href: client.url, external: Boolean(client.url) };
 
 /**
- * The Work panel: every client, newest first, with its projects and artifacts under it. One ruled row
+ * The Work panel's lead: every project and artifact as a card, newest first, in one row that scrolls
+ * sideways and snaps card by card. Same cards as the homepage; an artifact is half a project's width.
+ */
+function WorkRow({ clients }: { clients: ReturnType<typeof getAllClients> }) {
+  const cards = clients.flatMap((client) =>
+    getProjectsByClient(client.slug).flatMap((project) => {
+      const image = getProjectCardImage(project);
+      return [
+        {
+          key: project.fullSlug,
+          small: false,
+          card: {
+            label: COLLECTION_LABEL.project,
+            years: project.year ?? client.years,
+            title: `${client.name} ${project.title}`,
+            summary: project.summary,
+            imageSrc: image ? `/content-images/clients/${client.slug}/projects/${project.slug}/images/${image}` : undefined,
+            ...clientLink(client),
+          },
+        },
+        ...getArtifactsByProject(client.slug, project.slug).map((artifact) => {
+          const art = getArtifactCardImage(artifact);
+          return {
+            key: artifact.fullSlug,
+            small: true,
+            card: {
+              label: COLLECTION_LABEL.artifact,
+              size: "small" as const,
+              years: artifact.year ?? project.year ?? client.years,
+              title: artifact.title,
+              summary: artifact.summary,
+              imageSrc: art
+                ? `/content-images/clients/${client.slug}/projects/${project.slug}/artifacts/${artifact.slug}/images/${art}`
+                : undefined,
+              ...(artifact.url ? { href: artifact.url, external: true } : clientLink(client)),
+            },
+          };
+        }),
+      ];
+    }),
+  );
+  return (
+    <ul aria-label="Projects" className="flex snap-x snap-mandatory items-start gap-gutter overflow-x-auto pb-block">
+      {cards.map(({ key, small, card }) => (
+        <li key={key} className={`flex shrink-0 snap-start ${small ? "w-1/3 sm:w-1/6 md:w-1/8" : "w-2/3 sm:w-1/3 md:w-1/4"}`}>
+          <CollectionCard {...card} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The Work panel: the project row, then every client, newest first, with its projects and artifacts under it. One ruled row
  * per client on the 12-column grid: years (2), the client and its work (6), its roles (4).
  */
 export function WorkIndex() {
@@ -26,6 +88,8 @@ export function WorkIndex() {
   );
 
   return (
+    <div className="flex flex-col gap-section">
+    <WorkRow clients={clients} />
     <ol aria-label="All work" className="flex flex-col border-t border-border">
       {clients.map((client) => {
         const link = clientLink(client);
@@ -81,5 +145,6 @@ export function WorkIndex() {
         );
       })}
     </ol>
+    </div>
   );
 }

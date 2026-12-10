@@ -3,8 +3,7 @@ import { Years } from "@/app/components/ui/years";
 import { getAllRoles, getClientList } from "@/lib/content";
 
 /**
- * The Info pieces, shared by the About page (all of them) and the homepage hub (Approach). Formerly also the Info panel; Working
- * Together). Labels in ink; text in the deck size, a step softer, with key phrases at full ink.
+ * The Info pieces, shared by the About page (all of them) and the homepage hub (Approach). Labels in ink; text in the deck size, a step softer, with key phrases at full ink.
  */
 
 export function Approach() {
