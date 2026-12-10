@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { closePanel, usePanel, type Panel } from "@/app/components/panels";
 
 /**
- * Work opens its panel over the current page (see panels.tsx) and reads "Close" while open. Info goes to
- * the About page, in ink while you're on it. The name in the middle goes home and closes the panel.
+ * Work and Info each open their dropdown under the nav (see panels.tsx); the open one reads "Close".
+ * The name in the middle goes home and closes any dropdown.
  */
 export function Nav() {
   const panel = usePanel();
-  const pathname = usePathname();
   const toggle = (name: Panel) => (event: React.MouseEvent) => {
     if (panel === name) {
       event.preventDefault();
@@ -33,14 +31,9 @@ export function Nav() {
         >
           Greg Frye
         </Link>
-        <Link
-          href="/about"
-          onClick={() => panel && closePanel()}
-          aria-current={pathname === "/about" ? "page" : undefined}
-          className={`col-start-3 justify-self-end whitespace-nowrap type-label no-underline hover:text-ink ${pathname === "/about" ? "text-ink" : "text-muted"}`}
-        >
-          Info
-        </Link>
+        <a href="#info" aria-expanded={panel === "info"} onClick={toggle("info")} className={`col-start-3 justify-self-end ${link("info")}`}>
+          {panel === "info" ? "Close" : "Info"}
+        </a>
       </div>
     </nav>
   );

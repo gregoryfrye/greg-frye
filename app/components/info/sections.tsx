@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Arrow } from "@/app/components/ui/arrow";
 import { INLINE_LINK } from "@/app/components/ui/inline-link";
 import { Years } from "@/app/components/ui/years";
 import { getAllRoles, getClientList } from "@/lib/content";
@@ -147,5 +149,51 @@ export function InfoPanel() {
         <ClientList />
       </div>
     </div>
+  );
+}
+
+/**
+ * The Info dropdown: the About page in brief, one sideways row at the dropdown's height. Portrait,
+ * approach, formats and prices, then the way in to the full page.
+ */
+export function InfoPreview() {
+  const tile = "flex h-full shrink-0 snap-start flex-col gap-item overflow-hidden border border-border p-inline";
+  return (
+    <ul aria-label="Info" className="flex h-full snap-x snap-mandatory gap-gutter overflow-x-auto overscroll-x-contain">
+      <li className="h-full shrink-0 snap-start">
+        <img
+          src="/images/portraits/greg-greenhouse.jpg"
+          alt="Greg in an orange vest, standing among harvest bins in a greenhouse"
+          className="h-full w-auto"
+        />
+      </li>
+      <li className={`${tile} aspect-5/4`}>
+        <h3 className="type-label text-ink">Approach</h3>
+        <p className="type-body text-muted-home">
+          Every engagement starts with <span className="text-ink">listening</span> to a company&rsquo;s creators, crew,
+          and community. From that I build <span className="text-ink">a simple, strong core</span> and test it in weekly
+          sprints, toward <span className="text-ink">a company that is what it says it is.</span>
+        </p>
+      </li>
+      <li className={`${tile} aspect-5/4`}>
+        <h3 className="type-label text-ink">Working Together</h3>
+        <ul className="flex flex-col border-t border-border">
+          {FORMATS.map((format) => (
+            <li key={format.name} className="flex items-baseline justify-between gap-gutter border-b border-border py-item type-body text-ink">
+              <span>{format.name}</span>
+              <span className="whitespace-nowrap text-muted-home">from {format.price}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="type-caption text-muted-home">Flat fees, weekly sprints. Fractional roles by the month.</p>
+      </li>
+      <li className="h-full shrink-0 snap-start">
+        <Link href="/about" className="group flex aspect-5/8 h-full flex-col justify-end border border-border p-inline no-underline">
+          <span className="type-label text-ink underline decoration-transparent underline-offset-4 transition-colors motion-fast ease-standard group-hover:decoration-ink">
+            More About Greg <Arrow />
+          </span>
+        </Link>
+      </li>
+    </ul>
   );
 }

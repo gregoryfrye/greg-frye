@@ -4,12 +4,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 /**
- * Work opens as a panel over whatever page you're on, from the nav. The URL hash is the state (#work),
- * so the panel can be linked to, the back button closes it, and it works the same on the homepage and on
- * case studies. Esc or the nav link again closes it. (Info is its own page now: /about.)
+ * Work and Info open the same way: a short dropdown under the nav (the dropdown token, 324px), one
+ * sideways row of previews over whatever page you're on. The URL hash is the state (#work, #info), so a
+ * dropdown can be linked to and the back button closes it. Esc, a click outside, or the nav link again
+ * closes it. The full story lives on the pages the previews link to.
  */
-export type Panel = "work";
-const PANELS: Panel[] = ["work"];
+export type Panel = "work" | "info";
+const PANELS: Panel[] = ["work", "info"];
 const CHANGE = "panelchange";
 
 function read(): Panel | null {
@@ -40,47 +41,49 @@ export function closePanel() {
   dispatchEvent(new Event(CHANGE));
 }
 
-export function Panels({ work }: { work: ReactNode }) {
+export function Panels({ work, info }: { work: ReactNode; info: ReactNode }) {
   const panel = usePanel();
-  // Keep the last panel mounted while it fades out.
+  // Keep the last dropdown mounted while it fades out.
   const [shown, setShown] = useState<Panel | null>(null);
   useEffect(() => {
     if (panel) setShown(panel);
   }, [panel]);
 
-  // While a panel is open: the page behind doesn't scroll, and Esc closes.
+  // Esc closes. The page behind keeps scrolling: a dropdown is a preview, not a place.
   useEffect(() => {
     if (!panel) return;
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closePanel();
     };
     addEventListener("keydown", onKey);
-    return () => {
-      root.style.overflow = previous;
-      removeEventListener("keydown", onKey);
-    };
+    return () => removeEventListener("keydown", onKey);
   }, [panel]);
 
+  const label = shown === "info" ? "Info" : "Work";
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Work"
-      data-panel-open={panel ? "" : undefined}
-      hidden={!panel && !shown}
-      onTransitionEnd={() => {
-        if (!panel) setShown(null);
-      }}
-      className={`panel fixed inset-0 z-10 overflow-y-auto bg-canvas-home transition-opacity motion-normal ease-standard ${
-        panel ? "opacity-100" : "pointer-events-none opacity-0"
-      }`}
-    >
-      <div className="mx-auto w-full max-w-wide px-gutter pt-40 pb-20">
-        <h2 className="sr-only">Work</h2>
-        <div hidden={shown !== "work"}>{work}</div>
+    <div hidden={!panel && !shown}>
+      {/* A click anywhere outside the dropdown closes it. */}
+      <div aria-hidden="true" onClick={closePanel} className={`fixed inset-0 z-10 ${panel ? "" : "pointer-events-none"}`} />
+      <div
+        role="dialog"
+        aria-label={label}
+        data-panel-open={panel ? "" : undefined}
+        onTransitionEnd={() => {
+          if (!panel) setShown(null);
+        }}
+        className={`panel fixed inset-x-0 top-0 z-10 border-b border-border bg-canvas-home pt-masthead transition-opacity motion-normal ease-standard ${
+          panel ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div className="mx-auto h-dropdown w-full max-w-wide px-gutter pb-gutter">
+          <h2 className="sr-only">{label}</h2>
+          <div hidden={shown !== "work"} className="h-full">
+            {work}
+          </div>
+          <div hidden={shown !== "info"} className="h-full">
+            {info}
+          </div>
+        </div>
       </div>
     </div>
   );

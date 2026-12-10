@@ -25,11 +25,16 @@ type Link = { href?: string; external: boolean };
 const clientLink = (client: { slug: string; url?: string }): Link =>
   caseStudiesLive ? { href: `/work/${client.slug}`, external: false } : { href: client.url, external: Boolean(client.url) };
 
+const newestFirst = () =>
+  getAllClients().sort((a, b) => span(b.years).end - span(a.years).end || span(b.years).start - span(a.years).start);
+
 /**
- * The Work panel's lead: every project and artifact as a card, newest first, in one row that scrolls
- * sideways and snaps card by card. Same cards as the homepage; an artifact is half a project's width.
+ * The Work dropdown: every project and artifact as a card, newest first, in one row that fills the
+ * dropdown's height, scrolls sideways and snaps card by card. Same cards as the homepage, filling a fixed
+ * height (image cropped): a project 5:4, an artifact half its width.
  */
-function WorkRow({ clients }: { clients: ReturnType<typeof getAllClients> }) {
+export function WorkPreview() {
+  const clients = newestFirst();
   const cards = clients.flatMap((client) =>
     getProjectsByClient(client.slug).flatMap((project) => {
       const image = getProjectCardImage(project);
@@ -68,10 +73,10 @@ function WorkRow({ clients }: { clients: ReturnType<typeof getAllClients> }) {
     }),
   );
   return (
-    <ul aria-label="Projects" className="flex snap-x snap-mandatory items-start gap-gutter overflow-x-auto pb-block">
+    <ul aria-label="Projects" className="flex h-full snap-x snap-mandatory gap-gutter overflow-x-auto overscroll-x-contain">
       {cards.map(({ key, small, card }) => (
-        <li key={key} className={`flex shrink-0 snap-start ${small ? "w-1/3 sm:w-1/6 md:w-1/8" : "w-2/3 sm:w-1/3 md:w-1/4"}`}>
-          <CollectionCard {...card} />
+        <li key={key} className={`flex h-full shrink-0 snap-start ${small ? "aspect-5/8" : "aspect-5/4"}`}>
+          <CollectionCard {...card} fill />
         </li>
       ))}
     </ul>
@@ -79,17 +84,13 @@ function WorkRow({ clients }: { clients: ReturnType<typeof getAllClients> }) {
 }
 
 /**
- * The Work panel: the project row, then every client, newest first, with its projects and artifacts under it. One ruled row
+ * Every client, newest first, with its projects and artifacts under it. One ruled row
  * per client on the 12-column grid: years (2), the client and its work (6), its roles (4).
  */
 export function WorkIndex() {
-  const clients = getAllClients().sort(
-    (a, b) => span(b.years).end - span(a.years).end || span(b.years).start - span(a.years).start,
-  );
+  const clients = newestFirst();
 
   return (
-    <div className="flex flex-col gap-section">
-    <WorkRow clients={clients} />
     <ol aria-label="All work" className="flex flex-col border-t border-border">
       {clients.map((client) => {
         const link = clientLink(client);
@@ -145,6 +146,5 @@ export function WorkIndex() {
         );
       })}
     </ol>
-    </div>
   );
 }

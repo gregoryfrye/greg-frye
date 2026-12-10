@@ -5,7 +5,8 @@ import { Footer } from "@/app/components/footer";
 import { ContactField } from "@/app/components/modules/contact-field";
 import { Nav } from "@/app/components/nav";
 import { Panels } from "@/app/components/panels";
-import { WorkIndex } from "@/app/components/work-index";
+import { WorkPreview } from "@/app/components/work-index";
+import { InfoPreview } from "@/app/components/info/sections";
 import { getClientLeadImageUrl, validateContentGraph } from "@/lib/content";
 import { contactEmail, isPublicHost } from "@/lib/site";
 import "./globals.css";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
         <Footer />
         <ContactField email={contactEmail} />
-        <Panels work={<WorkIndex />} />
+        <Panels work={<WorkPreview />} info={<InfoPreview />} />
       </body>
     </html>
   );

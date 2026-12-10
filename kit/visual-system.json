@@ -143,6 +143,10 @@
       "index": {
         "value": 99,
         "job": "Marker column in numbered index lists (homepage services)"
+      },
+      "dropdown": {
+        "value": 324,
+        "job": "Height of the nav's Work and Info dropdowns: a preview, never a page"
       }
     },
     "containers": {

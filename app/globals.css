@@ -47,13 +47,16 @@ body:has(main[data-canvas="home"]) {
   background-color: var(--color-canvas-home);
   --color-muted: var(--color-muted-home);
 }
-/* An open Work panel sits on the field too, so the nav matches it on every page. */
-body:has(.panel[data-panel-open]) {
-  --color-muted: var(--color-muted-home);
-}
-body:has(main[data-canvas="home"]) > nav,
-body:has(.panel[data-panel-open]) > nav {
+body:has(main[data-canvas="home"]) > nav {
   background-color: color-mix(in srgb, var(--color-canvas-home) 85%, transparent);
+}
+/* An open dropdown sits on the field; the nav joins it, solid, so the two read as one sheet. */
+body:has(.panel[data-panel-open]) > nav {
+  background-color: var(--color-canvas-home);
+  backdrop-filter: none;
+}
+.panel {
+  --color-muted: var(--color-muted-home);
 }
 
 /*

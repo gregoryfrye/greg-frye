@@ -33,3 +33,5 @@ Case study modules sit on the 3-column grid at `md` and up (`md:grid-cols-3 gap-
 **When the kit is silent.** Use the next step on the 9px rhythm and name the job. If two spaces feel different but share a job, they're the same token.
 
 **Info spread.** Info is half and half: a tight timeline on the left (one line per role in four columns: years, title and company over two, location; the clients live in the work cards) and the bio large on the right (`type-deck`), with film frames set into its lines (`.inline-photo`, sized in em so they track the type). From lg it runs 4 / 2 / 6: timeline, a portrait with its caption in the next sixth (the same narrow column the hero's services use), then the bio. At md the portrait sits under the bio; on phones the order is bio, portrait, timeline.
+
+**Nav dropdowns.** Work and Info open a dropdown under the nav, `h-dropdown` (324px, 36 rhythm units) tall: one sideways row of previews (cards for Work, the About page in brief for Info) that fills the height and snaps item by item. It is a preview, never a page, so it never grows past the token; the full story lives on the pages it links to.
