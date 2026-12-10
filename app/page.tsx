@@ -2,7 +2,7 @@ import { CollectionCard, type CollectionCardData } from "@/app/components/ui/col
 import { NumberedList } from "@/app/components/ui/numbered-list";
 import { TextLink } from "@/app/components/ui/text-link";
 import { Globe } from "@/app/components/ui/globe";
-import { Approach, WorkingTogether } from "@/app/components/info/sections";
+import { Approach } from "@/app/components/info/sections";
 import { caseStudiesLive } from "@/lib/site";
 import { getMoonPhaseName } from "@/lib/moon";
 import { getKingstonWeather } from "@/lib/weather";
@@ -199,20 +199,16 @@ export default async function Home() {
         </section>
       )}
 
-      {/* The homepage is the hub: the key parts of Info (how Greg works, what it costs), with the rest
-          one click away in the Info panel. */}
-      <section aria-labelledby="info-heading" className="grid grid-cols-1 items-start gap-x-gutter gap-y-section md:grid-cols-2 lg:grid-cols-12">
+      {/* The homepage is the hub: how Greg works, with the rest one click away on the About page. */}
+      <section aria-labelledby="info-heading" className="grid grid-cols-1 items-start gap-x-gutter md:grid-cols-2 lg:grid-cols-12">
         <h2 id="info-heading" className="sr-only">
           Info
         </h2>
-        <div className="flex flex-col gap-block lg:col-span-5">
+        <div className="flex flex-col gap-block lg:col-span-6">
           <Approach />
           <div>
-            <TextLink href="#info">More Information</TextLink>
+            <TextLink href="/about">More About Greg</TextLink>
           </div>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <WorkingTogether />
         </div>
       </section>
 
