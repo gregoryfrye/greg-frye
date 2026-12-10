@@ -4,12 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 /**
- * Work and Info open as panels over whatever page you're on, from the nav. The URL hash is the state
- * (#work, #info), so a panel can be linked to, the back button closes it, and it works the same on the
- * homepage and on case studies. Esc or the nav link again closes it.
+ * Work opens as a panel over whatever page you're on, from the nav. The URL hash is the state (#work),
+ * so the panel can be linked to, the back button closes it, and it works the same on the homepage and on
+ * case studies. Esc or the nav link again closes it. (Info is its own page now: /about.)
  */
-export type Panel = "work" | "info";
-const PANELS: Panel[] = ["work", "info"];
+export type Panel = "work";
+const PANELS: Panel[] = ["work"];
 const CHANGE = "panelchange";
 
 function read(): Panel | null {
@@ -40,7 +40,7 @@ export function closePanel() {
   dispatchEvent(new Event(CHANGE));
 }
 
-export function Panels({ work, info }: { work: ReactNode; info: ReactNode }) {
+export function Panels({ work }: { work: ReactNode }) {
   const panel = usePanel();
   // Keep the last panel mounted while it fades out.
   const [shown, setShown] = useState<Panel | null>(null);
@@ -68,7 +68,7 @@ export function Panels({ work, info }: { work: ReactNode; info: ReactNode }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={shown === "work" ? "Work" : "Info"}
+      aria-label="Work"
       data-panel-open={panel ? "" : undefined}
       hidden={!panel && !shown}
       onTransitionEnd={() => {
@@ -79,9 +79,8 @@ export function Panels({ work, info }: { work: ReactNode; info: ReactNode }) {
       }`}
     >
       <div className="mx-auto w-full max-w-wide px-gutter pt-40 pb-20">
-        <h2 className="sr-only">{shown === "work" ? "Work" : "Info"}</h2>
+        <h2 className="sr-only">Work</h2>
         <div hidden={shown !== "work"}>{work}</div>
-        <div hidden={shown !== "info"}>{info}</div>
       </div>
     </div>
   );

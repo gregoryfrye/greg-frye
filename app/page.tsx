@@ -151,7 +151,7 @@ export default async function Home() {
             executives, artists, and innovators who need creative leadership and execution.
           </p>
           <div className="mt-block">
-            <TextLink href="#info">More Information</TextLink>
+            <TextLink href="/about">More Information</TextLink>
           </div>
         </div>
         {/* Column 5 at lg: where and when (the globe turning with the day, today's conditions in Kingston).

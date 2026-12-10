@@ -3,7 +3,7 @@ import { Years } from "@/app/components/ui/years";
 import { getAllRoles, getClientList } from "@/lib/content";
 
 /**
- * The Info pieces, shared by the Info panel (all of them) and the homepage hub (Approach and Working
+ * The Info pieces, shared by the About page (all of them) and the homepage hub (Approach). Formerly also the Info panel; Working
  * Together). Labels in ink; text in the deck size, a step softer, with key phrases at full ink.
  */
 
@@ -130,7 +130,7 @@ export function ClientList() {
 }
 
 /**
- * The Info panel: the whole spread. From lg: timeline and clients (4 of 12), the portrait (2), then
+ * The About page's spread (WIP). From lg: timeline and clients (4 of 12), the portrait (2), then
  * Approach, Working Together and About (6). md: two halves, the portrait under the text. Phones: text,
  * portrait, timeline.
  */

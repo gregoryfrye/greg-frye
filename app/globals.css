@@ -47,7 +47,7 @@ body:has(main[data-canvas="home"]) {
   background-color: var(--color-canvas-home);
   --color-muted: var(--color-muted-home);
 }
-/* An open Work or Info panel sits on the field too, so the nav matches it on every page. */
+/* An open Work panel sits on the field too, so the nav matches it on every page. */
 body:has(.panel[data-panel-open]) {
   --color-muted: var(--color-muted-home);
 }

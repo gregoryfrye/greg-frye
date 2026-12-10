@@ -12,7 +12,7 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
       {children} <Arrow external={external} />
     </>
   );
-  // External links and in-page panels (#work, #info) are plain anchors: a hash change has to reach the
+  // External links and the in-page Work panel (#work) are plain anchors: a hash change has to reach the
   // browser so the panel opens.
   return external || href.startsWith("#") ? (
     <a href={href} className={className}>
