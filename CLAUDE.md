@@ -291,6 +291,11 @@ that's exactly the illegibility this rule exists to prevent.
 - DNS for gregfrye.us is managed at the registrar (Google Domains
   nameservers). MX and SPF records carry email — add records, never change
   nameservers.
+- **Batch pushes.** Every push to `claude/preview` or `main` runs a Vercel
+  build, billed by usage from Jan 15, 2027. Commit as you go, but push once
+  or twice a session, not after every tweak. Other branches never build
+  (Ignored Build Step in Vercel), so use one for work that isn't ready to
+  review.
 
 ## Checks
 
